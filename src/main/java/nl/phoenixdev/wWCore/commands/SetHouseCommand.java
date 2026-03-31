@@ -48,7 +48,7 @@ public class SetHouseCommand implements CommandExecutor, TabCompleter {
         plugin.getConfigManager().setHouse(target.getName(), player.getLocation());
 
         if (plugin.getGameManager().isActive()) {
-            WWPlayer wwPlayer = plugin.getPlayerManager().getPlayer(target.getUuid());
+            WWPlayer wwPlayer = plugin.getPlayerManager().getPlayer(target.getUniqueId());
             if (wwPlayer != null) {
                 wwPlayer.setHouse(player.getLocation());
             }

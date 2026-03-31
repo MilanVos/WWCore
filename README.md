@@ -1,29 +1,5 @@
 # 🐺 WWCore — Weerwolven van Wakkerdam Plugin
 
-Een volledige Minecraft-implementatie van het kaartspel **Weerwolven van Wakkerdam**, gebouwd voor **Spigot/Paper 1.21**. Inclusief automatische roltoedeling, scoreboard, Discord-integratie en complete spellogica voor alle rollen.
-
----
-
-## 📋 Vereisten
-
-| Vereiste | Versie |
-|---|---|
-| Minecraft Server | Paper / Spigot 1.21 |
-| Java | 21+ |
-| Discord Bot (optioneel) | JDA-integratie ingebouwd |
-
----
-
-## ⚙️ Installatie
-
-1. Bouw de plugin met Maven: `mvn package`
-2. Kopieer de gegenereerde `.jar` uit `/target` naar de `/plugins` map van je server
-3. Start de server — `config.yml` wordt automatisch aangemaakt
-4. Stel permissies in (zie [Permissies](#permissies))
-5. Configureer optioneel de Discord-bot in `config.yml`
-
----
-
 ## 🚀 Spelverloop — Stap voor stap
 
 ### 1. Opzetten (Host)

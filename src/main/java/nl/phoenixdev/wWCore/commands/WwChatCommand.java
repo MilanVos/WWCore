@@ -2,6 +2,7 @@ package nl.phoenixdev.wWCore.commands;
 
 import nl.phoenixdev.wWCore.WWCore;
 import nl.phoenixdev.wWCore.model.GameState;
+import nl.phoenixdev.wWCore.model.Role;
 import nl.phoenixdev.wWCore.model.WWPlayer;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -37,7 +38,8 @@ public class WwChatCommand implements CommandExecutor {
             return true;
         }
 
-        if (!wwPlayer.getRole().equalsIgnoreCase("weerwolf")) {
+        Role playerRole = Role.fromId(wwPlayer.getRole());
+        if (playerRole == null || !playerRole.isWolfTeam()) {
             player.sendMessage(ChatColor.RED + "Alleen weerwolven kunnen dit commando gebruiken.");
             return true;
         }
@@ -57,7 +59,8 @@ public class WwChatCommand implements CommandExecutor {
                 + ChatColor.GRAY + ": " + ChatColor.WHITE + message;
 
         for (WWPlayer p : plugin.getPlayerManager().getAllPlayers()) {
-            if (p.getRole() == null || !p.getRole().equalsIgnoreCase("weerwolf")) continue;
+            Role r = Role.fromId(p.getRole());
+            if (r == null || !r.isWolfTeam()) continue;
             Player bp = Bukkit.getPlayer(p.getUuid());
             if (bp != null) {
                 bp.sendMessage(formatted);

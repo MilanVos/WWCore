@@ -2,3 +2,97 @@ name: WWCore
 version: '1.0'
 main: nl.phoenixdev.wWCore.WWCore
 api-version: '1.21'
+description: Weerwolven Deluxe Plugin met Discord Integratie
+
+commands:
+  host:
+    description: Host commando's voor spelbeheer
+    usage: /host <create|start|freeze|nacht|dag|status|list|eliminate|end>
+    permission: wwcore.host
+  addplayer:
+    description: Voeg een speler toe aan het spel met een kleur
+    usage: /addplayer <speler> <kleur>
+    permission: wwcore.host
+  vote:
+    description: Stem anoniem op een speler (overdag)
+    usage: /vote <speler>
+    permission: wwcore.play
+  sethouse:
+    description: Stel het huisje van een speler in op je huidige locatie
+    usage: /sethouse <speler>
+    permission: wwcore.host
+  setspawn:
+    description: Stel de spawnlocatie in op je huidige locatie
+    usage: /setspawn
+    permission: wwcore.host
+  setroleinfo:
+    description: Stel de beschrijving van een rol in
+    usage: /setroleinfo <rol> <beschrijving...>
+    permission: wwcore.host
+  reloadconfig:
+    description: Herlaad de plugin configuratie
+    usage: /reloadconfig
+    permission: wwcore.admin
+  wwchat:
+    description: Overleg met medewolven (alleen 's nachts)
+    usage: /wwchat <bericht>
+    permission: wwcore.play
+  ww:
+    description: Stem op een slachtoffer als weerwolf (alleen 's nachts)
+    usage: /ww <speler>
+    permission: wwcore.play
+  ziener:
+    description: Bekijk de rol van een speler als ziener (alleen 's nachts)
+    usage: /ziener <speler>
+    permission: wwcore.play
+  heks:
+    description: Gebruik een drankje als heks (alleen 's nachts)
+    usage: /heks <redden|vergiftigen> [speler]
+    permission: wwcore.play
+  jager:
+    description: Schiet een speler neer als jager (alleen na eliminatie)
+    usage: /jager <speler>
+    permission: wwcore.play
+  cupido:
+    description: Koppel jezelf aan een andere speler als Cupido (eerste nacht)
+    usage: /cupido <speler>
+    permission: wwcore.play
+  alpha:
+    description: Doe een extra aanval als Alpha Wolf (alleen 's nachts)
+    usage: /alpha <speler>
+    permission: wwcore.play
+  besmetten:
+    description: Besmet een speler als Besmettelijke Wolf (eenmalig, 's nachts)
+    usage: /besmetten <speler>
+    permission: wwcore.play
+  dief:
+    description: Bekijk of wissel middenkaarten als Dief (eerste nacht)
+    usage: /dief [rol]
+    permission: wwcore.play
+  glur:
+    description: Gluur naar de wolven als Onschuldig Meisje (alleen 's nachts)
+    usage: /glur
+    permission: wwcore.play
+  bescherm:
+    description: Bescherm een speler als beschermengel (alleen 's nachts)
+    usage: /bescherm <speler>
+    permission: wwcore.play
+  mijnrol:
+    description: Bekijk jouw eigen rolinformatie. Host kan ook /mijnrol <speler> gebruiken.
+    usage: /mijnrol [speler]
+    permission: wwcore.play
+  help:
+    description: Informatie over het Weerwolven spel
+    usage: /help [rollen|regels|commands]
+    permission: ''
+
+permissions:
+  wwcore.host:
+    description: Toegang tot host commando's
+    default: op
+  wwcore.play:
+    description: Toegang tot speler-commando's (stemmen, rollen)
+    default: true
+  wwcore.admin:
+    description: Toegang tot admin commando's
+    default: op

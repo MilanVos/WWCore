@@ -57,7 +57,7 @@ public class MijnRolCommand implements CommandExecutor, TabCompleter {
     private void showRoleInfo(Player viewer, WWPlayer target, boolean isHostView) {
         Role role = Role.fromId(target.getRole());
 
-        player.sendMessage(MessageUtils.BORDER);
+        viewer.sendMessage(MessageUtils.BORDER);
         if (isHostView) {
             viewer.sendMessage(ChatColor.GOLD + "" + ChatColor.BOLD + "  ROL VAN: " + ChatColor.WHITE + target.getName());
         }

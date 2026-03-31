@@ -32,8 +32,8 @@ public class AddPlayerCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        if (args.length < 3) {
-            sender.sendMessage(ChatColor.RED + "Gebruik: /addplayer <speler> <kleur> <rol>");
+        if (args.length < 2) {
+            sender.sendMessage(ChatColor.RED + "Gebruik: /addplayer <speler> <kleur>");
             return true;
         }
 
@@ -44,7 +44,6 @@ public class AddPlayerCommand implements CommandExecutor, TabCompleter {
 
         String targetName = args[0];
         String kleur = args[1];
-        String rol = args[2];
 
         Player target = Bukkit.getPlayerExact(targetName);
         if (target == null) {
@@ -52,19 +51,20 @@ public class AddPlayerCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        if (plugin.getPlayerManager().hasPlayer(target.getUuid())) {
+        if (plugin.getPlayerManager().hasPlayer(target.getUniqueId())) {
             sender.sendMessage(ChatColor.RED + target.getName() + " is al toegevoegd aan het spel.");
             return true;
         }
 
-        WWPlayer wwPlayer = plugin.getPlayerManager().addPlayer(target, kleur, rol);
+        WWPlayer wwPlayer = plugin.getPlayerManager().addPlayer(target, kleur);
 
-        sender.sendMessage(ChatColor.GREEN + target.getName() + " toegevoegd als " + ChatColor.BOLD + rol
-                + ChatColor.RESET + ChatColor.GREEN + " met kleur " + ChatColor.BOLD + kleur + ChatColor.RESET + ChatColor.GREEN + ".");
-        target.sendMessage(ChatColor.GOLD + "Je bent toegevoegd aan het Weerwolven spel!");
-        target.sendMessage(ChatColor.YELLOW + "Jouw kleur: " + ChatColor.BOLD + kleur);
+        sender.sendMessage(ChatColor.GREEN + "✔ " + target.getName() + " toegevoegd met kleur "
+                + ChatColor.BOLD + kleur + ChatColor.RESET + ChatColor.GREEN + ".");
+        target.sendMessage(ChatColor.GOLD + "" + ChatColor.BOLD + "Je bent toegevoegd aan het Weerwolven spel!");
+        target.sendMessage(ChatColor.YELLOW + "Jouw kleur: " + ChatColor.BOLD + kleur
+                + ChatColor.YELLOW + " | Rol volgt bij " + ChatColor.BOLD + "/host start");
 
-        plugin.getGameManager().notifyHost("Speler toegevoegd: " + target.getName() + " | Kleur: " + kleur + " | Rol: " + rol);
+        plugin.getGameManager().notifyHost("Speler toegevoegd: " + target.getName() + " | Kleur: " + kleur);
         return true;
     }
 
@@ -79,11 +79,6 @@ public class AddPlayerCommand implements CommandExecutor, TabCompleter {
         if (args.length == 2) {
             return KLEUREN.stream()
                     .filter(k -> k.startsWith(args[1].toLowerCase()))
-                    .toList();
-        }
-        if (args.length == 3) {
-            return plugin.getConfigManager().getAllRoles().keySet().stream()
-                    .filter(r -> r.toLowerCase().startsWith(args[2].toLowerCase()))
                     .toList();
         }
         return List.of();

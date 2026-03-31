@@ -29,7 +29,10 @@ public class SetSpawnCommand implements CommandExecutor {
 
         plugin.getConfigManager().setSpawn(player.getLocation());
         player.sendMessage(ChatColor.GREEN + "Spawnlocatie ingesteld op jouw huidige positie: "
-                + ChatColor.YELLOW + String.format("%.1f, %.1f, %.1f", player.getX(), player.getY(), player.getZ())
+                + ChatColor.YELLOW + String.format("%.1f, %.1f, %.1f",
+                        player.getLocation().getX(),
+                        player.getLocation().getY(),
+                        player.getLocation().getZ())
                 + ChatColor.GREEN + " in wereld " + ChatColor.YELLOW + player.getWorld().getName() + ChatColor.GREEN + ".");
         return true;
     }

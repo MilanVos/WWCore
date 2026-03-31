@@ -31,18 +31,12 @@ public class JagerCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        if (plugin.getRoleManager().getHunterPending() == null
-                || !plugin.getRoleManager().getHunterPending().equals(player.getUniqueId())) {
-            player.sendMessage(ChatColor.RED + "Je kunt dit commando nu niet gebruiken.");
-            return true;
-        }
-
         if (args.length < 1) {
             player.sendMessage(ChatColor.RED + "Gebruik: /jager <speler>");
             return true;
         }
 
-        plugin.getRoleManager().triggerHunterShot(player, args[0]);
+        plugin.getRoleManager().registerHunterTarget(player, args[0]);
         return true;
     }
 

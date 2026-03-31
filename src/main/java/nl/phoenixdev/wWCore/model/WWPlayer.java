@@ -14,6 +14,8 @@ public class WWPlayer {
     private boolean alive;
     private boolean frozen;
     private String discordId;
+    private UUID coupledWith;
+    private boolean dorpsoudsteSurvived = false;
 
     public WWPlayer(UUID uuid, String name, String color, String role) {
         this.uuid = uuid;
@@ -79,4 +81,19 @@ public class WWPlayer {
     public void setDiscordId(String discordId) {
         this.discordId = discordId;
     }
+
+    public UUID getCoupledWith() {
+        return coupledWith;
+    }
+
+    public void setCoupledWith(UUID coupledWith) {
+        this.coupledWith = coupledWith;
+    }
+
+    public boolean isCoupled() {
+        return coupledWith != null;
+    }
+
+    public boolean isDorpsoudsteSurvived() { return dorpsoudsteSurvived; }
+    public void setDorpsoudsteSurvived(boolean dorpsoudsteSurvived) { this.dorpsoudsteSurvived = dorpsoudsteSurvived; }
 }

@@ -1,7 +1,6 @@
 package nl.phoenixdev.wWCore.commands;
 
 import nl.phoenixdev.wWCore.WWCore;
-import nl.phoenixdev.wWCore.model.GameState;
 import nl.phoenixdev.wWCore.model.Role;
 import nl.phoenixdev.wWCore.model.WWPlayer;
 import nl.phoenixdev.wWCore.utils.MessageUtils;
@@ -46,7 +45,7 @@ public class HelpCommand implements CommandExecutor, TabCompleter {
         sender.sendMessage("");
         sender.sendMessage(ChatColor.WHITE + "" + ChatColor.BOLD + "  📖 HOE WERKT HET?");
         sender.sendMessage(ChatColor.GRAY + "  Het dorp wordt elke nacht geteisterd door weerwolven.");
-        sender.sendMessage(ChatColor.GRAY + "  Overdag stemmen de dorpelingen wie ze elimineren —");
+        sender.sendMessage(ChatColor.GRAY + "  Overdag stemmen de burgers wie ze elimineren —");
         sender.sendMessage(ChatColor.GRAY + "  's nachts kiezen de weerwolven hun slachtoffer.");
         sender.sendMessage("");
         sender.sendMessage(ChatColor.WHITE + "" + ChatColor.BOLD + "  🔄 SPELVERLOOP");
@@ -55,8 +54,8 @@ public class HelpCommand implements CommandExecutor, TabCompleter {
         sender.sendMessage(ChatColor.RED    + "  💀 ELIMINATIE " + ChatColor.GRAY + "→ Rol wordt onthuld");
         sender.sendMessage("");
         sender.sendMessage(ChatColor.WHITE + "" + ChatColor.BOLD + "  🏆 WIN-CONDITIE");
-        sender.sendMessage(ChatColor.GREEN + "  Dorpelingen: " + ChatColor.GRAY + "elimineer alle weerwolven.");
-        sender.sendMessage(ChatColor.RED   + "  Weerwolven:  " + ChatColor.GRAY + "overzie dorpelingen in aantal.");
+        sender.sendMessage(ChatColor.GREEN + "  Burgers: " + ChatColor.GRAY + "elimineer alle weerwolven via de lynchstemming.");
+        sender.sendMessage(ChatColor.RED   + "  Weerwolven: " + ChatColor.GRAY + "evenaart of overtreft het aantal burgers.");
         sender.sendMessage("");
         sender.sendMessage(ChatColor.DARK_GRAY + "  /help rollen   " + ChatColor.GRAY + "→ Alle beschikbare rollen");
         sender.sendMessage(ChatColor.DARK_GRAY + "  /help regels   " + ChatColor.GRAY + "→ Spelregels");
@@ -81,21 +80,27 @@ public class HelpCommand implements CommandExecutor, TabCompleter {
         sender.sendMessage(ChatColor.GOLD + "" + ChatColor.BOLD + "           🎭 ROLLEN OVERZICHT");
         sender.sendMessage(MessageUtils.BORDER);
 
-        sender.sendMessage(ChatColor.RED + "" + ChatColor.BOLD + "  ⚔ WEERWOLVEN TEAM");
-        sender.sendMessage(ChatColor.RED + "  🐺 Weerwolf "
-                + ChatColor.GRAY + "— Kiest elke nacht een slachtoffer. Wint als ze de");
-        sender.sendMessage(ChatColor.GRAY + "              dorpelingen in getal overtreffen.");
+        sender.sendMessage(ChatColor.RED + "" + ChatColor.BOLD + "  \u2694 SLECHT TEAM");
+        role(sender, Role.WEERWOLF,             "Kiest elke nacht een slachtoffer. Wint als wolven burgers evenaren.");
+        role(sender, Role.ALPHA,                "Als WEERWOLF + extra aanval per nacht via /alpha <speler>.");
+        role(sender, Role.BESMETTELIJKE_WEERWOLF, "Kan \u00e9\u00e9nmalig iemand infecteren (weerwolf worden) i.p.v. doden.");
         sender.sendMessage("");
-        sender.sendMessage(ChatColor.GREEN + "" + ChatColor.BOLD + "  🏘 DORPELINGEN TEAM");
-        role(sender, Role.DORPELING,     "Geen speciale kracht. Stem slim overdag!");
-        role(sender, Role.ZIENER,        "Ontdekt elke nacht één spelers rol.");
-        role(sender, Role.HEKS,          "1x genezen, 1x vergiftigen — gebruik ze wijs.");
-        role(sender, Role.JAGER,         "Schiet één speler neer op het moment van eliminatie.");
-        role(sender, Role.AMOR,          "Koppelt twee spelers: sterft één, sterft de ander.");
-        role(sender, Role.BESCHERMENGEL, "Beschermt elke nacht één speler tegen de wolven.");
-        role(sender, Role.BURGEMEESTER,  "Jouw stem bij /vote telt dubbel.");
+        sender.sendMessage(ChatColor.GREEN + "" + ChatColor.BOLD + "  \uD83C\uDFD8 GOED TEAM");
+        role(sender, Role.BURGER,         "Geen speciale kracht. Ontmasker de wolven overdag!");
+        role(sender, Role.ZIENER,         "Ziet elke nacht de exacte rol van \u00e9\u00e9n speler.");
+        role(sender, Role.HEKS,           "1x levensdrankje + 1x gifdrankje. Goede alliantie.");
+        role(sender, Role.JAGER,          "Schiet iemand neer bij eliminatie. Pre-registreer doelwit met /jager!");
+        role(sender, Role.ONSCHULDIG_MEISJE, "Kan 's nachts gluren naar wolven (/glur). Risico: wolven krijgen melding!");
+        role(sender, Role.BESCHERMENGEL,  "Beschermt max. 3x een speler 's nachts. Niet 2 nachten dezelfde.");
+        role(sender, Role.BURGEMEESTER,   "Stem telt dubbel. Doorslag bij gelijkspel.");
+        role(sender, Role.DORPSOUDSTE,    "Overleeft de eerste wolfaanval automatisch.");
         sender.sendMessage("");
-        sender.sendMessage(ChatColor.DARK_GRAY + "  /mijnrol " + ChatColor.GRAY + "→ Bekijk jouw eigen rol in detail");
+        sender.sendMessage(ChatColor.YELLOW + "" + ChatColor.BOLD + "  \u25CA NEUTRAAL TEAM");
+        role(sender, Role.CUPIDO,   "Koppelt zichzelf aan \u00e9\u00e9n speler. Sterft \u00e9\u00e9n, sterft de ander ook.");
+        role(sender, Role.DIEF,     "Eerste nacht: wisselt optioneel van rol via middenkaart (/dief).");
+        role(sender, Role.ZONDEBOK, "Sterft automatisch bij gelijkspel in de dagelijkse stemming.");
+        sender.sendMessage("");
+        sender.sendMessage(ChatColor.DARK_GRAY + "  /mijnrol " + ChatColor.GRAY + "\u2192 Bekijk jouw eigen rol in detail");
         sender.sendMessage(MessageUtils.BORDER);
     }
 
@@ -124,14 +129,18 @@ public class HelpCommand implements CommandExecutor, TabCompleter {
         cmd(sender, "/help",            "Dit helpscherm");
         sender.sendMessage("");
         sender.sendMessage(ChatColor.WHITE + "" + ChatColor.BOLD + "  🌙 NACHT-COMMANDS (alleen jouw rol)");
-        cmd(sender, "/ww <speler>",               "Weerwolf: stem op slachtoffer");
-        cmd(sender, "/wwchat <bericht>",           "Weerwolf: overleg met medewolven");
-        cmd(sender, "/ziener <speler>",            "Ziener: bekijk iemands rol");
-        cmd(sender, "/heks redden",                "Heks: genees het weerwolfslachtoffer");
-        cmd(sender, "/heks vergiftigen <speler>",  "Heks: vergiftig iemand");
-        cmd(sender, "/bescherm <speler>",          "Beschermengel: bescherm iemand");
-        cmd(sender, "/amor <sp1> <sp2>",           "Amor: koppel twee spelers (eenmalig)");
-        cmd(sender, "/jager <speler>",             "Jager: schiet iemand neer (bij eliminatie)");
+        cmd(sender, "/ww <speler>",                  "Weerwolf/Alpha/Besmettelijk: stem op slachtoffer");
+        cmd(sender, "/wwchat <bericht>",             "Weerwolf: overleg met medewolven");
+        cmd(sender, "/alpha <speler>",               "Alpha Wolf: extra aanval naast normale wolfsstem");
+        cmd(sender, "/besmetten <speler>",           "Besmettelijke Wolf: infect iemand (eenmalig)");
+        cmd(sender, "/ziener <speler>",              "Ziener: bekijk iemands exacte rol");
+        cmd(sender, "/heks redden",                  "Heks: red het weerwolfslachtoffer");
+        cmd(sender, "/heks vergiftigen <speler>",    "Heks: vergiftig iemand");
+        cmd(sender, "/glur",                         "Onschuldig Meisje: gluur naar de wolfsstemmen (risico!)");
+        cmd(sender, "/bescherm <speler>",            "Beschermengel: bescherm iemand (max 3x)");
+        cmd(sender, "/cupido <speler>",              "Cupido: koppel jezelf aan iemand (eenmalig)");
+        cmd(sender, "/dief [rol]",                   "Dief: bekijk/pak een middenkaart (eerste nacht)");
+        cmd(sender, "/jager <speler>",               "Jager: registreer doelwit (schiet bij eliminatie)");
 
         if (sender.hasPermission("wwcore.host")) {
             sender.sendMessage("");

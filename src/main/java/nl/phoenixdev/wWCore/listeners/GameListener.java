@@ -3,13 +3,23 @@ package nl.phoenixdev.wWCore.listeners;
 import nl.phoenixdev.wWCore.WWCore;
 import nl.phoenixdev.wWCore.model.WWPlayer;
 import org.bukkit.ChatColor;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.CreatureSpawnEvent;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.FoodLevelChangeEvent;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryType;
+import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.inventory.ItemStack;
 
 public class GameListener implements Listener {
 
@@ -33,14 +43,84 @@ public class GameListener implements Listener {
         }
     }
 
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onCreatureSpawn(CreatureSpawnEvent event) {
+        if (!plugin.getGameManager().isActive()) return;
+        if (event.getEntityType() == EntityType.PLAYER) return;
+        event.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
+        if (!plugin.getGameManager().isActive()) return;
+        if (!(event.getDamager() instanceof Player)) return;
+        if (!(event.getEntity() instanceof Player)) return;
+        event.setCancelled(true);
+    }
+
     @EventHandler
     public void onEntityDamage(EntityDamageEvent event) {
         if (!plugin.getGameManager().isActive()) return;
         if (!(event.getEntity() instanceof Player player)) return;
         WWPlayer wwPlayer = plugin.getPlayerManager().getPlayer(player.getUniqueId());
-        if (wwPlayer != null && !wwPlayer.isAlive()) {
+        if (wwPlayer != null) {
             event.setCancelled(true);
         }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onBlockBreak(BlockBreakEvent event) {
+        if (!plugin.getGameManager().isActive()) return;
+        WWPlayer wwPlayer = plugin.getPlayerManager().getPlayer(event.getPlayer().getUniqueId());
+        if (wwPlayer == null) return;
+        event.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onBlockPlace(BlockPlaceEvent event) {
+        if (!plugin.getGameManager().isActive()) return;
+        WWPlayer wwPlayer = plugin.getPlayerManager().getPlayer(event.getPlayer().getUniqueId());
+        if (wwPlayer == null) return;
+        event.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onFoodLevelChange(FoodLevelChangeEvent event) {
+        if (!plugin.getGameManager().isActive()) return;
+        if (!(event.getEntity() instanceof Player player)) return;
+        WWPlayer wwPlayer = plugin.getPlayerManager().getPlayer(player.getUniqueId());
+        if (wwPlayer == null) return;
+        event.setCancelled(true);
+        player.setFoodLevel(20);
+        player.setSaturation(20f);
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onInventoryClick(InventoryClickEvent event) {
+        if (!plugin.getGameManager().isActive()) return;
+        if (!(event.getWhoClicked() instanceof Player player)) return;
+        WWPlayer wwPlayer = plugin.getPlayerManager().getPlayer(player.getUniqueId());
+        if (wwPlayer == null) return;
+
+        if (event.getSlotType() == InventoryType.SlotType.ARMOR) {
+            event.setCancelled(true);
+            return;
+        }
+
+        ItemStack cursor = event.getCursor();
+        ItemStack current = event.getCurrentItem();
+
+        if (plugin.getPlayerManager().isGameArmor(cursor) || plugin.getPlayerManager().isGameArmor(current)) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onPlayerDrop(PlayerDropItemEvent event) {
+        if (!plugin.getGameManager().isActive()) return;
+        WWPlayer wwPlayer = plugin.getPlayerManager().getPlayer(event.getPlayer().getUniqueId());
+        if (wwPlayer == null) return;
+        event.setCancelled(true);
     }
 
     @EventHandler
