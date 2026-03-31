@@ -1,0 +1,20 @@
+discord:
+  token: "YOUR_BOT_TOKEN_HERE"
+  guild-id: "YOUR_GUILD_ID_HERE"
+  voice-channel-id: "YOUR_VOICE_CHANNEL_ID_HERE"
+  host-discord-id: "YOUR_HOST_DISCORD_USER_ID_HERE"
+
+game:
+  spawn:
+    world: world
+    x: 0.0
+    y: 64.0
+    z: 0.0
+    yaw: 0.0
+    pitch: 0.0
+
+discord-links: {}
+
+houses: {}
+
+roles: {}

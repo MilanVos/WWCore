@@ -1,0 +1,4 @@
+name: WWCore
+version: '1.0'
+main: nl.phoenixdev.wWCore.WWCore
+api-version: '1.21'
